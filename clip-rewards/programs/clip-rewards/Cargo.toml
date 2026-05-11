@@ -1,0 +1,23 @@
+[package]
+name = "clip_rewards"
+version = "0.1.0"
+description = "Recompensas SPL por visualizações de clipes (TikTok/Instagram)"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "clip_rewards"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+default = []
+
+[dependencies]
+anchor-lang = { version = "0.29.0", features = ["init-if-needed"] }
+anchor-spl = "0.29.0"
+# Força blake3 antigo para evitar `block-buffer` 0.12 / manifests edition2024 no `cargo-build-sbf`.
+blake3 = "=1.5.5"

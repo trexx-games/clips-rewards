@@ -1,0 +1,19 @@
+# Se `anchor build` falhar ao baixar crates (edition2024), atualize Solana CLI / platform-tools
+# ou use Cargo recente; as dependências `blake3`/`borsh` no programa ajudam a evitar esse conflito.
+
+[features]
+seeds = true
+skip-lint = false
+
+[programs.localnet]
+clip_rewards = "BZRjXVRZrpz9M68cwrkxyFnLd1WcZNoQUEA8DwkFEEZm"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

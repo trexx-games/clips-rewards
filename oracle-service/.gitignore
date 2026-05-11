@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# TypeScript build
+dist/
+*.tsbuildinfo
+
+# Ambiente (nunca commitar chaves / tokens)
+.env
+.env.local
+.env.*.local
+
+# Logs e SO
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store

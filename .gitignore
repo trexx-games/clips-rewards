@@ -1,0 +1,26 @@
+# Monorepo (use na raiz se `git init` for aqui)
+
+.DS_Store
+*.log
+*.pem
+
+# Frontend Next.js (projeção dentro de cada pasta)
+clip-rewards-frontend/node_modules/
+clip-rewards-frontend/.next/
+clip-rewards-frontend/out/
+clip-rewards-frontend/.vercel/
+
+# Programa Anchor
+clip-rewards/target/
+clip-rewards/test-ledger/
+clip-rewards/.anchor/
+clip-rewards/node_modules/
+
+# Oracle-service
+oracle-service/node_modules/
+oracle-service/dist/
+
+# Secrets
+.env
+.env.local
+.env.*.local

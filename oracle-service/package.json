@@ -1,0 +1,30 @@
+{
+  "name": "oracle-service",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "deploy:gelato": "ts-node scripts/deploy-gelato.ts",
+    "create:feed": "ts-node scripts/create-feed.ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.29.0",
+    "@gelatonetwork/web3-functions-sdk": "^2.0.0",
+    "@noble/hashes": "^1.4.0",
+    "@solana/spl-token": "^0.4.0",
+    "@solana/web3.js": "^1.87.0",
+    "@switchboard-xyz/common": "^3.5.0",
+    "@switchboard-xyz/on-demand": "^1.0.0",
+    "axios": "^1.6.0",
+    "bs58": "^5.0.0",
+    "dotenv": "^16.0.0",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "@gelatonetwork/automate-sdk": "^3.1.0",
+    "@types/node": "^20.0.0",
+    "ethers": "^5.7.2",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
+  }
+}

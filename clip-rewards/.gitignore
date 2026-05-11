@@ -1,0 +1,21 @@
+# Rust / Anchor
+target/
+**/target/
+test-ledger/
+.anchor/
+
+# Anchors / backups Rust
+*.rs.bk
+
+# Node (testes Anchor / tooling JS)
+node_modules/
+
+# Chaves locais — nunca commitar
+*.pem
+*-keypair.json
+
+# SO
+.DS_Store
+
+# Logs
+*.log

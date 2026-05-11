@@ -1,0 +1,167 @@
+{
+  "version": "0.1.0",
+  "name": "clip_rewards",
+  "instructions": [
+    {
+      "name": "initialize",
+      "discriminator": [175, 175, 109, 31, 13, 152, 155, 237],
+      "accounts": [
+        { "name": "authority", "writable": true, "signer": true },
+        { "name": "config", "writable": true, "signer": false },
+        { "name": "rewardMint", "writable": false, "signer": false },
+        { "name": "treasury", "writable": false, "signer": false },
+        { "name": "platformWallet", "writable": false, "signer": false },
+        { "name": "oracle", "writable": false, "signer": false },
+        { "name": "vaultAuthority", "writable": false, "signer": false },
+        { "name": "rewardVault", "writable": true, "signer": false },
+        { "name": "tokenProgram", "writable": false, "signer": false },
+        { "name": "associatedTokenProgram", "writable": false, "signer": false },
+        { "name": "systemProgram", "writable": false, "signer": false }
+      ],
+      "args": [{ "name": "baseRate", "type": "u64" }]
+    },
+    {
+      "name": "registerClip",
+      "discriminator": [142, 97, 17, 239, 234, 115, 213, 212],
+      "accounts": [
+        { "name": "creator", "writable": true, "signer": true },
+        { "name": "clip", "writable": true, "signer": false },
+        { "name": "systemProgram", "writable": false, "signer": false }
+      ],
+      "args": [
+        { "name": "videoId", "type": "string" },
+        { "name": "platform", "type": { "defined": { "name": "Platform" } } },
+        { "name": "originality", "type": { "defined": { "name": "Originality" } } }
+      ]
+    },
+    {
+      "name": "updateViews",
+      "discriminator": [60, 27, 7, 193, 176, 190, 86, 222],
+      "accounts": [
+        { "name": "oracle", "writable": true, "signer": true },
+        { "name": "clip", "writable": true, "signer": false },
+        { "name": "config", "writable": false, "signer": false },
+        { "name": "instructions", "writable": false, "signer": false }
+      ],
+      "args": [
+        { "name": "views", "type": "u64" },
+        { "name": "likes", "type": "u64" },
+        { "name": "shares", "type": "u64" },
+        { "name": "signature", "type": { "array": ["u8", 64] } },
+        { "name": "timestamp", "type": "i64" }
+      ]
+    },
+    {
+      "name": "distributeReward",
+      "discriminator": [135, 65, 136, 143, 108, 234, 198, 46],
+      "accounts": [
+        { "name": "clip", "writable": true, "signer": false },
+        { "name": "config", "writable": true, "signer": false },
+        { "name": "rewardVault", "writable": true, "signer": false },
+        { "name": "vaultAuthority", "writable": false, "signer": false },
+        { "name": "creatorAta", "writable": true, "signer": false },
+        { "name": "platformAta", "writable": true, "signer": false },
+        { "name": "treasuryAta", "writable": true, "signer": false },
+        { "name": "tokenProgram", "writable": false, "signer": false }
+      ],
+      "args": []
+    },
+    {
+      "name": "setClipActive",
+      "discriminator": [67, 17, 90, 67, 162, 124, 128, 100],
+      "accounts": [
+        { "name": "authority", "writable": false, "signer": true },
+        { "name": "clip", "writable": true, "signer": false },
+        { "name": "config", "writable": false, "signer": false }
+      ],
+      "args": [{ "name": "active", "type": "bool" }]
+    }
+  ],
+  "accounts": [
+    { "name": "Config", "discriminator": [155, 12, 170, 224, 30, 250, 204, 130] },
+    { "name": "Clip", "discriminator": [126, 226, 174, 172, 23, 207, 36, 49] }
+  ],
+  "types": [
+    {
+      "name": "Platform",
+      "type": { "kind": "enum", "variants": [{ "name": "tikTok" }, { "name": "instagram" }] }
+    },
+    {
+      "name": "Originality",
+      "type": {
+        "kind": "enum",
+        "variants": [{ "name": "repost" }, { "name": "ownEdit" }, { "name": "original" }]
+      }
+    },
+    {
+      "name": "Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "authority", "type": "pubkey" },
+          { "name": "oraclePubkey", "type": "pubkey" },
+          { "name": "rewardMint", "type": "pubkey" },
+          { "name": "treasury", "type": "pubkey" },
+          { "name": "platformWallet", "type": "pubkey" },
+          { "name": "rewardVault", "type": "pubkey" },
+          { "name": "baseRate", "type": "u64" },
+          { "name": "totalDistributed", "type": "u64" },
+          { "name": "bump", "type": "u8" },
+          { "name": "vaultBump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "Clip",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "creator", "type": "pubkey" },
+          { "name": "videoId", "type": "string" },
+          { "name": "platform", "type": { "defined": { "name": "Platform" } } },
+          { "name": "totalViews", "type": "u64" },
+          { "name": "likes", "type": "u64" },
+          { "name": "shares", "type": "u64" },
+          { "name": "lastUpdate", "type": "i64" },
+          { "name": "totalRewarded", "type": "u64" },
+          { "name": "viewsAtLastReward", "type": "u64" },
+          { "name": "originality", "type": { "defined": { "name": "Originality" } } },
+          { "name": "isActive", "type": "bool" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "RewardDistributed",
+      "fields": [
+        { "name": "clip", "type": "publicKey", "index": false },
+        { "name": "creator", "type": "publicKey", "index": false },
+        { "name": "reward", "type": "u64", "index": false },
+        { "name": "deltaViews", "type": "u64", "index": false }
+      ]
+    },
+    {
+      "name": "ViewsUpdated",
+      "fields": [
+        { "name": "clip", "type": "publicKey", "index": false },
+        { "name": "views", "type": "u64", "index": false },
+        { "name": "timestamp", "type": "i64", "index": false }
+      ]
+    }
+  ],
+  "errors": [
+    { "code": 6000, "name": "StaleOracleData", "msg": "" },
+    { "code": 6001, "name": "ViewsDecreased", "msg": "" },
+    { "code": 6002, "name": "InvalidOracleSignature", "msg": "" },
+    { "code": 6003, "name": "ClipInactive", "msg": "" },
+    { "code": 6004, "name": "VideoIdTooLong", "msg": "" },
+    { "code": 6005, "name": "InsufficientPoolFunds", "msg": "" },
+    { "code": 6006, "name": "ZeroReward", "msg": "" },
+    { "code": 6007, "name": "Unauthorized", "msg": "" },
+    { "code": 6008, "name": "AlreadyInitialized", "msg": "" },
+    { "code": 6009, "name": "MathError", "msg": "" }
+  ],
+  "metadata": {}
+}
